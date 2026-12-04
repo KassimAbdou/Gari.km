@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#7F1D1D" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('gari-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var dark = stored === 'dark' || (!stored && prefersDark);
+          document.documentElement.classList.toggle('dark', dark);
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>Location et vente de voitures aux Comores — Gari.km, Moroni</title>
+    <meta
+      name="description"
+      content="Louez ou achetez votre véhicule aux Comores sans intermédiaire : citadines, compactes, SUV, pick-up, camions, motos et scooters. Livraison à domicile ou à l'aéroport. À partir de 50 € / jour."
+    />
+    <meta
+      name="keywords"
+      content="location voiture Comores, location voiture Moroni, vente voiture Comores, agence location Gari.km, SUV Comores, pick-up Moroni, location moto Comores, location scooter Moroni"
+    />
+    <meta name="author" content="Gari.km" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://gari.km/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Gari.km" />
+    <meta property="og:title" content="Gari.km — Location de véhicules à Moroni, Grande Comore" />
+    <meta
+      property="og:description"
+      content="Agence locale à Moroni : citadines, compactes, SUV, pick-up, camions, motos et scooters, livraison à domicile ou à l'aéroport, à partir de 50 € / jour, confirmation directe par WhatsApp."
+    />
+    <meta property="og:url" content="https://gari.km/" />
+    <meta property="og:image" content="https://gari.km/images/hero-comoros.jpg" />
+    <meta property="og:image:alt" content="Route côtière vers la plage de Mitsamiouli en Grande Comore" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Gari.km — Location de véhicules aux Comores" />
+    <meta
+      name="twitter:description"
+      content="4x4, citadines, motos et minibus à Moroni. Livraison Hahaya, port et hôtel. Réservation directe par WhatsApp."
+    />
+    <meta name="twitter:image" content="https://gari.km/images/hero-comoros.jpg" />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "AutoRental",
+        "name": "Gari.km",
+        "description": "Agence locale de location de véhicules à Moroni, Grande Comore. 4x4, citadines, motos et minibus avec livraison à l'aéroport de Hahaya.",
+        "url": "https://gari.km/",
+        "telephone": "+269 488 78 99",
+        "image": "https://gari.km/images/hero-comoros.jpg",
+        "priceRange": "€€",
+        "currenciesAccepted": "EUR, KMF",
+        "paymentAccepted": "Espèces, Huri Money, MVola, Virement",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "9746+7J Moroni",
+          "addressLocality": "Moroni",
+          "addressRegion": "Grande Comore",
+          "addressCountry": "KM"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -11.7042,
+          "longitude": 43.2551
+        },
+        "openingHours": "Mo-Su 00:00-24:00",
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "5.0",
+          "reviewCount": "9",
+          "bestRating": "5",
+          "worstRating": "1"
+        },
+        "areaServed": [
+          { "@type": "Place", "name": "Comores" },
+          { "@type": "Place", "name": "Ngazidja (Grande Comore)" },
+          { "@type": "Place", "name": "Ndzuani (Anjouan)" },
+          { "@type": "Place", "name": "Mwali (Mohéli)" }
+        ]
+      }
+    </script>
+  </head>
+  <body class="bg-surface font-body text-ink antialiased">
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 2rem; font-family: system-ui, sans-serif; text-align: center">
+        <h1>Gari.km — Location de véhicules à Moroni</h1>
+        <p>
+          Ce site nécessite JavaScript. Contactez-nous par téléphone au
+          <a href="tel:+2694887899">+269 488 78 99</a> ou sur
+          <a href="https://wa.me/2694887899">WhatsApp</a>.
+        </p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

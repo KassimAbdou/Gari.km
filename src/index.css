@@ -1,0 +1,282 @@
+@import "tailwindcss";
+
+/* Variant sombre : classe `dark` sur <html> (persistée + prefers-color-scheme) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* ---- Accent secondaire : OR (#D4AF37), ponctuel — focus rings, hover, détails premium ---- */
+  --color-gold: #d4af37;
+  --color-gold-light: #f0d78c;
+  --color-gold-dark: #b8860b;
+  /* ============================================================
+     Palette Gari.km — règle 70–20–10 (discipline "senior design")
+     70–80 % : base lumineuse (blanc / gris très pâle)   -> surface*
+     15–20 % : structure sombre (bleu marine)            -> ink / bg-ink
+     5–10 %  : UNE seule touche d'accent (rouge foncé)   -> brand / emerald
+     (rouge erreur sémantique distinct ; accent = rouge foncé)
+     ============================================================ */
+
+  /* ---- Accent unique (5–10 %) : rouge foncé #7F1D1D ---- */
+  --color-brand-50: #fef2f2;
+  --color-brand-100: #fee2e2;
+  --color-brand-200: #fecaca;
+  --color-brand-300: #fca5a5;
+  --color-brand-400: #f87171;
+  --color-brand-500: #dc2626;
+  --color-brand-600: #7f1d1d; /* accent principal : CTA, badges, promotions (rouge foncé) */
+  --color-brand-700: #450a0a;
+  --color-brand-800: #3f0a0a;
+  --color-brand-900: #2e0707;
+  --color-brand-950: #1a0505;
+
+  /* `emerald-*` (déjà utilisé dans le code) aliasé sur le même accent */
+  --color-emerald-50: var(--color-brand-50);
+  --color-emerald-100: var(--color-brand-100);
+  --color-emerald-200: var(--color-brand-200);
+  --color-emerald-300: var(--color-brand-300);
+  --color-emerald-400: var(--color-brand-400);
+  --color-emerald-500: var(--color-brand-500);
+  --color-emerald-600: var(--color-brand-600);
+  --color-emerald-700: var(--color-brand-700);
+  --color-emerald-800: var(--color-brand-800);
+  --color-emerald-900: var(--color-brand-900);
+  --color-emerald-950: var(--color-brand-950);
+
+  /* ---- Structure (15–20 %) : bleu marine ---- */
+  --color-ink: #0b2545;
+  --color-ink-muted: #475569; /* texte secondaire (contraste AA sur les fonds clairs) */
+
+  /* ---- Base (70–80 %) : blanc + gris très pâle, deux nuances proches ---- */
+  --color-surface: #f7f8fa; /* fond de page */
+  --color-surface-raised: #ffffff; /* cartes : légèrement plus claires que le fond */
+  --color-surface-muted: #f1f5f9; /* zones secondaires */
+  --color-line: #e2e8f0; /* filets */
+
+  /* Compat (non utilisés) re-thématisés */
+  --color-sand: #e2e8f0;
+  --color-cream: #f7f8fa;
+
+  --font-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", ui-serif, Georgia, serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", monospace;
+
+  --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 10px 30px -14px rgba(15, 23, 42, 0.22);
+  --shadow-lift: 0 2px 6px rgba(15, 23, 42, 0.05), 0 28px 60px -24px rgba(15, 23, 42, 0.34);
+  --shadow-modal: 0 32px 100px -28px rgba(15, 23, 42, 0.55);
+
+  --animate-fade-in: fade-in 0.2s ease-out both;
+  --animate-modal-in: modal-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-toast-in: toast-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-in: slide-in 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes modal-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.985);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateY(12px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes slide-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+}
+
+/* ============================================================
+   MODE SOMBRE — surcharges de tokens (variant `dark:` dispo).
+   Accent `brand-*`, `gold`, `ink` structure bg-ink ajustés séparément.
+   ============================================================ */
+.dark {
+  color-scheme: dark;
+
+  --color-ink: #e2e8f0;        /* texte principal */
+  --color-ink-muted: #94a3b8;  /* texte secondaire */
+
+  --color-surface: #0b1220;        /* fond de page */
+  --color-surface-raised: #111a2e; /* cartes */
+  --color-surface-muted: #16233a;  /* zones secondaires */
+  --color-line: #1e2a44;           /* filets */
+
+  --color-cream: #0b1220;
+  --color-sand: #1e2a44;
+}
+
+/* Ne pas inverser les sections « structure sombre » */
+.dark .bg-ink {
+  background-color: #0b1220;
+}
+.dark .border-ink {
+  border-color: #1e2a44;
+}
+
+/* Accent lisible sur fond sombre : accents pastels pour le texte, tintes profondes pour les fonds */
+.dark {
+  --color-brand-50: #3f0a0a;
+  --color-brand-100: #450a0a;
+  --color-brand-200: #7f1d1d;
+}
+.dark .text-brand-600 { color: #f87171; }
+.dark .text-brand-700 { color: #fca5a5; }
+.dark .text-brand-800 { color: #fecaca; }
+.dark .text-brand-900 { color: #fee2e2; }
+.dark .text-brand-300 { color: #fecaca; }
+.dark .text-brand-400 { color: #fca5a5; }
+.dark .text-brand-500 { color: #f87171; }
+.dark .hover\:text-brand-800:hover { color: #fee2e2; }
+.dark .border-brand-200 { border-color: #450a0a; }
+.dark .border-brand-500 { border-color: #f87171; }
+.dark .border-brand-600 { border-color: #f87171; }
+.dark .bg-brand-50 { background-color: #3f0a0a; }
+.dark .bg-brand-100 { background-color: #450a0a; }
+.dark .hover\:bg-brand-50:hover { background-color: #3f0a0a; }
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    font-family: var(--font-body);
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  .font-display {
+    font-optical-sizing: auto;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-600);
+    color: var(--color-surface-raised);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brand-600);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.65s ease,
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Keep native date controls legible on mobile and desktop. */
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.55;
+}
+
+input[type="date"]::-webkit-calendar-picker-indicator:hover {
+  opacity: 0.9;
+}
+
+/* Subtle, warm scrollbar on supporting browsers. */
+@supports (scrollbar-color: auto) {
+  * {
+    scrollbar-color: #cbd5e1 transparent;
+    scrollbar-width: thin;
+  }
+}
+
+
+/* ---- RTL (Arabic) & logical-direction tweaks ---- */
+[dir="rtl"] body {
+  direction: rtl;
+}
+[dir="rtl"] .font-mono {
+  /* Keep numeric/price tokens readable in RTL contexts. */
+  unicode-bidi: isolate;
+}
+/* Mirror directional icons in RTL. */
+[dir="rtl"] .rtl-mirror {
+  transform: scaleX(-1);
+}
+/* Arabic-friendly font stack fallback. */
+[lang="ar"] body,
+[dir="rtl"] body {
+  font-family: "Instrument Sans", "Segoe UI", Tahoma, Arial, sans-serif;
+}
+/* Fix cramped search form tracks on small screens. */
+form input,
+form select,
+form textarea,
+form button {
+  min-width: 0;
+}
+/* Prevent horizontal overflow globally. */
+html,
+body {
+  overflow-x: clip;
+}
