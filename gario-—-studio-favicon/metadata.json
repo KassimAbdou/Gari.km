@@ -1,6 +1,0 @@
-{
-  "name": "Gario — Studio Favicon",
-  "description": "Générateur et aperçu multi-formats de favicons haute précision à partir de votre logo.",
-  "requestFramePermissions": [],
-  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
-}
